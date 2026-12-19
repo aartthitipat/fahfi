@@ -123,7 +123,7 @@ window.GIFT = {
     ],
     closing: "รักที่สุดเลย",
     sign: "เค้าเอง ♡",
-    photo: ""
+    photo: "photos/IMG_4537.jpg"
   },
 
   replyEndpoint: "",
