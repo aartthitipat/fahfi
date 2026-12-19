@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Little Gift for You ♡</title>
+<meta name="claude:search" content="A personal interactive gift website in a cute, romantic scrapbook style. The visitor opens an envelope, unlocks a heart padlock with a password, plays a love quiz, browses a flip-card timeline and a polaroid photo wall, opens a gift box with coupons and open-when letters, then reads a final typewriter letter that ends with movie-style credits. Cream and soft pink paper look with handwritten Thai lettering, like a digital love letter or scrapbook.">
+<meta name="description" content="I made something special just for you.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="A Little Gift for You ♡">
+<meta property="og:description" content="You have a special letter!">
+<meta property="og:image" content="og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath fill=%27%23D88AA3%27 d=%27M12 21s-7.6-4.6-10.1-9.4C.3 8.3 2 4.4 5.6 4c2.4-.3 4 1.1 6.4 3.6C14.4 5.1 16 3.7 18.4 4c3.6.4 5.3 4.3 3.7 7.6C19.6 16.4 12 21 12 21z%27/%3E%3C/svg%3E">
+<meta name="theme-color" content="#FFF8F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Mali:wght@500;600;700&family=Prompt:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="hrt" viewBox="0 0 24 24"><path d="M12 21s-7.6-4.6-10.1-9.4C.3 8.3 2 4.4 5.6 4c2.4-.3 4 1.1 6.4 3.6C14.4 5.1 16 3.7 18.4 4c3.6.4 5.3 4.3 3.7 7.6C19.6 16.4 12 21 12 21z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
+  <symbol id="flake" viewBox="-12 -12 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5"/><path d="M-2.6-8L0-5.4 2.6-8M-2.6 8L0 5.4 2.6 8"/><path d="M-8.2-1.8L-4.7-2.7-5.6-6.2M8.2 1.8L4.7 2.7 5.6 6.2M-5.6 6.2L-4.7 2.7-8.2 1.8M5.6-6.2L4.7-2.7 8.2-1.8"/></g></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<section id="intro" aria-label="การ์ดอวยพร" hidden>
+  <div id="dawn" aria-hidden="true"></div>
+  <div id="sky" aria-hidden="true"></div>
+  <canvas id="fw" aria-hidden="true"></canvas>
+  <button class="i-skip" id="introSkip" type="button" hidden>ข้าม ›</button>
+
+  <div class="frame f-start" id="fStart" hidden>
+    <p class="s-title" id="sTitle"></p>
+    <button class="s-btn" id="startBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#hrt"/></svg><span class="s-txt" id="sBtn"></span></button>
+    <p class="s-hint"><svg aria-hidden="true"><use href="#i-sound"/></svg><span id="sHint"></span></p>
+  </div>
+
+  <div class="frame f-xmas" id="fXmas" hidden>
+    <div class="snow" aria-hidden="true"></div>
+    <div class="lights" aria-hidden="true"><svg viewBox="0 0 100 50" preserveAspectRatio="none"><path d="M0 10Q25 70 50 10Q75 70 100 10" fill="none" stroke="#6B4B4F" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg></div>
+    <h1 class="sr" id="xTitle" tabindex="-1"></h1>
+    <svg class="x-svg" id="xSvg" viewBox="0 0 680 330" aria-hidden="true">
+      <defs>
+        <clipPath id="xc1"><rect id="xr1" x="-200" y="-200" width="0" height="800"/></clipPath>
+        <clipPath id="xc2"><rect id="xr2" x="-200" y="-200" width="0" height="800"/></clipPath>
+      </defs>
+      <text id="xt1" class="xt red" x="40" y="132" clip-path="url(#xc1)"></text>
+      <text id="xt2" class="xt green" x="130" y="268" clip-path="url(#xc2)"></text>
+      <g id="xGift" class="x-gift">
+        <path pathLength="1" d="M4 22h44v34H4z"/>
+        <path pathLength="1" d="M0 12h52v10H0z"/>
+        <path pathLength="1" d="M26 12v44"/>
+        <path class="bow" pathLength="1" d="M26 11s-9-5-10-10c-1-4 3-6 6-4 2 1 3 3 4 5 1-2 2-4 4-5 3-2 7 0 6 4-1 5-10 10-10 10z"/>
+      </g>
+      <g id="xPen" class="x-pen">
+        <g class="nib">
+          <path d="M0 0l8-20 30-52 10 6-30 52z" fill="#F4C7A1" stroke="#75545A" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M0 0l8-20 8 5z" fill="#75545A"/>
+          <path d="M38-72l10 6 5-8-10-6z" fill="#EBAFC2" stroke="#75545A" stroke-width="2.5" stroke-linejoin="round"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="frame f-ny" id="fNy" hidden>
+    <div class="ny-wrap">
+      <div class="ny-left">
+        <h1 class="ny-text" id="nyTitle" tabindex="-1"><span class="w-and" id="nyAnd" style="--d:0s"></span> <span class="w-happy" id="nyL1" style="--d:.18s"></span><br><span class="w-new" id="nyL2" style="--d:.36s"></span></h1>
+        <p class="ny-year" id="nyYear"></p>
+      </div>
+      <div class="ny-panel" id="nyPanel" aria-hidden="true">
+        <div class="rocket" id="rocket">
+          <svg class="r-in" viewBox="0 0 40 92">
+            <path class="flame" d="M12 66l3 16 5-9 5 13 3-20z" fill="#F4A261" stroke="#E0626A" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M13 26h14v40H13z" fill="#fff" stroke="#E0626A" stroke-width="2.5"/>
+            <path d="M13 38h14M13 50h14" stroke="#EBAFC2" stroke-width="4"/>
+            <path d="M20 3l12 23H8z" fill="#E0626A" stroke="#E0626A" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M20 66v24" stroke="#B88" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <p class="ny-tip" id="nyTip" aria-hidden="true">แตะตรงไหนก็ได้ ยิงพลุเองเลย ✦</p>
+  </div>
+
+  <div class="frame f-month" id="fMonth" hidden>
+    <div class="m-bokeh" aria-hidden="true"></div>
+    <div class="m-heart" id="mHeart" aria-hidden="true">
+      <span class="m-ring"></span><span class="m-ring b"></span>
+      <div class="m-orbit" id="mOrbit"></div>
+      <svg class="m-hsvg" viewBox="-1 -1 26 26">
+        <defs>
+          <clipPath id="mClip"><path d="M12 21s-7.6-4.6-10.1-9.4C.3 8.3 2 4.4 5.6 4c2.4-.3 4 1.1 6.4 3.6C14.4 5.1 16 3.7 18.4 4c3.6.4 5.3 4.3 3.7 7.6C19.6 16.4 12 21 12 21z"/></clipPath>
+          <linearGradient id="mGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7A8C0"/><stop offset="1" stop-color="#D86F92"/></linearGradient>
+        </defs>
+        <path class="m-bg" d="M12 21s-7.6-4.6-10.1-9.4C.3 8.3 2 4.4 5.6 4c2.4-.3 4 1.1 6.4 3.6C14.4 5.1 16 3.7 18.4 4c3.6.4 5.3 4.3 3.7 7.6C19.6 16.4 12 21 12 21z"/>
+        <g clip-path="url(#mClip)">
+          <g class="m-level" id="mLevel">
+            <path class="m-wave b" fill="#F8C9D6" d="M-30 1.6q1.5-1.2 3 0t3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0V30H-30z"/>
+            <path class="m-wave" fill="url(#mGrad)" d="M-30 2q1.5-1.2 3 0t3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0V30H-30z"/>
+          </g>
+        </g>
+        <path class="m-line" pathLength="100" d="M12 21s-7.6-4.6-10.1-9.4C.3 8.3 2 4.4 5.6 4c2.4-.3 4 1.1 6.4 3.6C14.4 5.1 16 3.7 18.4 4c3.6.4 5.3 4.3 3.7 7.6C19.6 16.4 12 21 12 21z"/>
+      </svg>
+      <span class="m-num" id="mNum"></span>
+    </div>
+    <p class="m-unit" id="mUnit" aria-hidden="true"></p>
+    <h1 class="sr" id="mTitle" tabindex="-1"></h1>
+    <svg class="m-with" id="mWith" viewBox="0 0 600 170" aria-hidden="true">
+      <defs><clipPath id="mc"><rect id="mr" x="-200" y="-200" width="0" height="800"/></clipPath></defs>
+      <text id="mwt" class="mw" x="20" y="120" clip-path="url(#mc)"></text>
+      <g id="mPen" class="x-pen">
+        <g class="nib">
+          <path d="M0 0l8-20 30-52 10 6-30 52z" fill="#F4C7A1" stroke="#75545A" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M0 0l8-20 8 5z" fill="#75545A"/>
+          <path d="M38-72l10 6 5-8-10-6z" fill="#EBAFC2" stroke="#75545A" stroke-width="2.5" stroke-linejoin="round"/>
+        </g>
+      </g>
+    </svg>
+    <p class="m-days" id="mDays"></p>
+    <button class="btn" id="introGo" type="button" hidden></button>
+  </div>
+</section>
+
+<div id="float" aria-hidden="true"></div>
+<div id="fx" aria-hidden="true"></div>
+<div id="dim" aria-hidden="true"></div>
+
+<header id="top" hidden>
+  <button class="ico" id="back" type="button" aria-label="ย้อนกลับ"><svg><use href="#i-back"/></svg></button>
+  <div id="hearts" role="img" aria-label="บทที่ 1 จาก 7"></div>
+  <div class="tools">
+    <button class="ico" id="music" type="button" aria-pressed="false" aria-label="เปิดเพลง"><svg><use href="#i-note"/></svg></button>
+    <button class="ico" id="menu" type="button" aria-label="เลือกบท" hidden><svg><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main id="stage">
+
+<section class="scene" id="s0" data-p="0" aria-labelledby="h0">
+  <div class="wrap center">
+    <p class="pill">Countdown</p>
+    <h1 id="h0" tabindex="-1">อีกนิดเดียวนะ</h1>
+    <p class="lead" id="cdText"></p>
+    <div class="cd" id="cd" role="timer" aria-live="off">
+      <div><b data-u="d">0</b><span>วัน</span></div>
+      <div><b data-u="h">0</b><span>ชั่วโมง</span></div>
+      <div><b data-u="m">0</b><span>นาที</span></div>
+      <div><b data-u="s">0</b><span>วินาที</span></div>
+    </div>
+    <div class="env mini locked" aria-hidden="true">
+      <div class="e-back"></div><div class="e-front"></div><div class="e-flap"><svg class="seal"><use href="#hrt"/></svg></div>
+    </div>
+    <p class="small" id="cdDate"></p>
+  </div>
+</section>
+
+<section class="scene" id="s1" data-p="1" aria-labelledby="h1">
+  <div class="wrap center">
+    <p class="pill">บทที่ 1 · The Letter</p>
+    <h1 id="h1" tabindex="-1">You have a special letter!</h1>
+    <button class="env" id="env" type="button" aria-label="เปิดซองจดหมาย">
+      <span class="e-back"></span>
+      <span class="e-paper"><span class="e-to"></span><span class="e-msg"></span></span>
+      <span class="e-front"></span>
+      <span class="e-flap"><svg class="seal"><use href="#hrt"/></svg></span>
+    </button>
+    <button class="btn" id="openBtn" type="button">Open Me ♡</button>
+    <div class="after" id="letterAfter" hidden>
+      <p class="together-label">เราอยู่ด้วยกันมาแล้ว</p>
+      <p class="together" id="together" aria-live="off"></p>
+      <button class="btn" type="button" data-go="2">Continue</button>
+    </div>
+    <button class="secret" type="button" data-s="0" aria-label="หัวใจลับ" style="right:8%;top:22%"><svg><use href="#hrt"/></svg></button>
+  </div>
+</section>
+
+<section class="scene" id="s2" data-p="2" aria-labelledby="h2">
+  <div class="wrap center">
+    <p class="pill">บทที่ 2 · Secret Gate</p>
+    <h1 id="h2" tabindex="-1">ใส่รหัสลับก่อนนะ</h1>
+    <svg class="lock" id="lock" viewBox="0 0 120 140" aria-hidden="true">
+      <path class="shackle" d="M34 62V42a26 26 0 0 1 52 0v20" fill="none" stroke="#75545A" stroke-width="10" stroke-linecap="round"/>
+      <path class="body" d="M60 134S12 108 10 78C9 62 20 52 33 52c11 0 19 7 27 16 8-9 16-16 27-16 13 0 24 10 23 26-2 30-50 56-50 56z" fill="#EBAFC2" stroke="#75545A" stroke-width="5"/>
+      <circle cx="60" cy="84" r="8" fill="#75545A"/><path d="M57 88h6l2 16h-10z" fill="#75545A"/>
+    </svg>
+    <form class="gate" id="gate" autocomplete="off" novalidate>
+      <label for="pw">รหัสผ่าน</label>
+      <div class="pwrow">
+        <input id="pw" name="pw" type="password" inputmode="numeric" autocomplete="off" aria-describedby="pwMsg pwHint">
+        <button class="ico soft" id="peek" type="button" aria-label="แสดงรหัส" aria-pressed="false"><svg><use href="#i-eye"/></svg></button>
+      </div>
+      <button class="btn" type="submit">Unlock ♡</button>
+      <p class="msg" id="pwMsg" aria-live="polite"></p>
+      <p class="hint" id="pwHint" hidden></p>
+    </form>
+    <div class="after" id="gateDone" hidden>
+      <p class="lead">ปลดล็อกแล้ว ♡</p>
+      <button class="btn" type="button" data-go="3">ไปต่อ</button>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="s3" data-p="3" aria-labelledby="h3">
+  <div class="wrap center">
+    <p class="pill">บทที่ 3 · Love Quiz</p>
+    <h1 id="h3" tabindex="-1">เธอรู้จักเรื่องของเราแค่ไหน?</h1>
+    <div class="quiz card" id="quiz"></div>
+  </div>
+</section>
+
+<section class="scene" id="s4" data-p="4" aria-labelledby="h4">
+  <div class="wrap">
+    <div class="center">
+      <p class="pill">บทที่ 4 · Our Little Timeline</p>
+      <h1 id="h4" tabindex="-1">เรื่องของเรา ตั้งแต่วันแรก</h1>
+      <p class="lead">แตะการ์ดเพื่อพลิกดูว่าตอนนั้นเราคิดอะไรอยู่</p>
+    </div>
+    <ol class="tl" id="tl"></ol>
+    <div class="center next">
+      <button class="secret inline" type="button" data-s="1" aria-label="หัวใจลับ"><svg><use href="#hrt"/></svg></button>
+      <button class="btn" type="button" data-go="5">ไปดูความทรงจำ</button>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="s5" data-p="5" aria-labelledby="h5">
+  <div class="wrap">
+    <div class="center">
+      <p class="pill">บทที่ 5 · Our Memories</p>
+      <h1 id="h5" tabindex="-1">อัลบั้มของเรา</h1>
+      <p class="lead">บางรูปต้องขูดก่อนนะ แตะรูปเพื่อดูภาพใหญ่</p>
+    </div>
+    <div class="wall" id="wall"></div>
+    <div class="center next"><button class="btn" type="button" data-go="6">มีของขวัญรออยู่</button></div>
+  </div>
+</section>
+
+<section class="scene" id="s6" data-p="6" aria-labelledby="h6">
+  <div class="wrap center">
+    <p class="pill">บทที่ 6 · A Gift for You</p>
+    <h1 id="h6" tabindex="-1">แกะของขวัญได้เลย</h1>
+    <button class="gift" id="gift" type="button" aria-label="เปิดกล่องของขวัญ">
+      <span class="g-lid"><span class="g-bow l"></span><span class="g-bow r"></span></span>
+      <span class="g-box"></span>
+    </button>
+    <p class="small" id="giftTip">แตะกล่องเลย</p>
+    <div id="giftInside" hidden>
+      <div class="card gmsg">
+        <h2 id="gTitle"></h2>
+        <p id="gText"></p>
+      </div>
+      <h2 class="sub">คูปองของเธอ</h2>
+      <p class="small">กดใช้ได้ใบละครั้ง ใช้แล้วจะมีตราประทับ</p>
+      <div class="coupons" id="coupons"></div>
+      <h2 class="sub">Open When...</h2>
+      <p class="small">เปิดเมื่อถึงเวลาที่เขียนไว้หน้าซองนะ</p>
+      <div class="ow" id="ow"></div>
+      <div class="next">
+        <button class="secret inline" type="button" data-s="2" aria-label="หัวใจลับ"><svg><use href="#hrt"/></svg></button>
+        <button class="btn" type="button" data-go="7">จดหมายฉบับสุดท้าย</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="s7" data-p="7" aria-labelledby="h7">
+  <div class="wrap center">
+    <p class="pill">บทที่ 7 · One Last Letter</p>
+    <h1 id="h7" tabindex="-1">One Last Letter</h1>
+    <article class="paper" id="paper">
+      <figure class="taped"><img id="lPhoto" alt="รูปของเรา"><span class="tape"></span></figure>
+      <p class="greet" id="lGreet"></p>
+      <div class="sr" id="lFull"></div>
+      <div class="typed" id="typed" aria-hidden="true"></div>
+      <div class="sign" id="lSign" hidden><p id="lClose"></p><p class="by" id="lBy"></p></div>
+      <div class="ptools">
+        <button class="btn ghost small" id="skip" type="button">ข้ามไปอ่านทั้งหมด</button>
+        <button class="btn ghost small" id="voiceBtn" type="button" aria-pressed="false"><svg><use href="#i-play"/></svg><span>ฟังเสียงเรา ♡</span></button>
+      </div>
+    </article>
+
+    <section class="block" aria-labelledby="hr">
+      <h2 class="sub" id="hr">อยากตอบกลับไหม?</h2>
+      <form class="reply card" id="replyForm">
+        <label for="reply">เขียนอะไรถึงเค้าก็ได้นะ</label>
+        <textarea id="reply" name="reply" rows="4"></textarea>
+        <button class="btn" type="submit">ส่งข้อความ ♡</button>
+        <p class="msg" id="replyMsg" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="credits" id="credits" aria-labelledby="hc">
+      <h2 id="hc">The End</h2>
+      <ul id="creditList"></ul>
+    </section>
+
+    <div class="spacer" aria-hidden="true">
+      <svg class="down"><use href="#i-down"/></svg>
+    </div>
+
+    <section class="final" id="final" aria-live="polite">
+      <p id="finalText"></p>
+    </section>
+  </div>
+</section>
+
+</main>
+
+<dialog id="lb" aria-label="ดูรูปขนาดใหญ่">
+  <button class="ico close" type="button" data-close aria-label="ปิด"><svg><use href="#i-x"/></svg></button>
+  <figure><img id="lbImg" alt=""><video id="lbVid" controls playsinline loop hidden></video><figcaption id="lbCap"></figcaption></figure>
+  <div class="lbnav">
+    <button class="btn ghost small" id="lbPrev" type="button">ก่อนหน้า</button>
+    <button class="btn ghost small" id="lbNext" type="button">ถัดไป</button>
+  </div>
+</dialog>
+
+<dialog id="owd" aria-labelledby="owTitle">
+  <button class="ico close" type="button" data-close aria-label="ปิด"><svg><use href="#i-x"/></svg></button>
+  <h2 id="owTitle"></h2>
+  <p id="owText"></p>
+</dialog>
+
+<dialog id="menuD" aria-labelledby="menuTitle">
+  <button class="ico close" type="button" data-close aria-label="ปิด"><svg><use href="#i-x"/></svg></button>
+  <h2 id="menuTitle">เลือกบท</h2>
+  <ol class="chapters" id="chapters"></ol>
+  <div class="dev" id="dev" hidden>
+    <button class="btn ghost small" id="cdPreview" type="button">ดูหน้า Countdown</button>
+    <button class="btn ghost small" id="resetAll" type="button">เริ่มใหม่ทั้งหมด</button>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<p id="draftTag" hidden>Draft 1 · ข้อความและรูปเป็นตัวอย่าง</p>
+<audio id="bgm" loop preload="none"></audio>
+<audio id="voice" preload="none"></audio>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

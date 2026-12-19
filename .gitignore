@@ -1,0 +1,7 @@
+*.MOV
+*.mov
+*.md
+.vercel
+.DS_Store
+Thumbs.db
+desktop.ini
